@@ -43,16 +43,16 @@ SET NOCOUNT ON;
 
  Version	Date		Initials	Repo        Notes
  -------	--------	--------	------      ---------------------------------------------------------------------------------------
- 1.0		20170315	TTU			            Created
- 2.0		20171019	KJD			            Added UPPER logic to allow for case insensitivity
- 3.0		20180228	PJL			            Added host_tran_type to report SELECT statement
- 4.0		20180301	PJL			            Added static uom_conversion_qty column
- 5.0		20200622	BEW-HWF		            Added multiple tran type search 
- 6.0		20221111	BEW-HWF		            Added end_tran_time to datetime search option 
- 7.0		20240522	BEW-HWF		            Corrected bug with end_tran_date that I created with version 6.0
- 8.0		20260731    FV          HW06        Changed result from 999 to 10000    
- 9.0		20261203	NYK-HWF		HW12.26		Added time functionality
- 9.1		20261205	NYK-HWF		HW12.26		Fixed time functionality
+ 1.0		20170315	TTU			                Created
+ 2.0		20171019	KJD			                Added UPPER logic to allow for case insensitivity
+ 3.0		20180228	PJL			                Added host_tran_type to report SELECT statement
+ 4.0		20180301	PJL			                Added static uom_conversion_qty column
+ 5.0		20200622	BEW-HWF		              Added multiple tran type search 
+ 6.0		20221111	BEW-HWF		              Added end_tran_time to datetime search option 
+ 7.0		20240522	BEW-HWF		              Corrected bug with end_tran_date that I created with version 6.0
+ 8.0		20260731    FV          HW06      Changed result from 999 to 10000    
+ 9.0		20261203	NYK-HWF		HW12.26		    Added time functionality
+ 9.1		20261205	NYK-HWF		HW12.26		    Fixed time functionality
 
 *****************************************************************Sample Call***************************************************
 	EXEC [usp_ww_tran_search_report]

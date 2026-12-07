@@ -26,11 +26,11 @@ AS
 /****************************************************************************************************************************************************************************************
 	Description: Webwise page header for productivity report by day - page 73
 
-	Version		Date		Initials	REPO		Notes
+	Version		Date		Initials	Repo		Notes
 	-------		--------	--------	-----		----------------------------------------------------------------------
-	1.0			20180319	STS						Created
-	2.0			20201216	BEW-HWF					Removed group voice for consolidations
-	3.0			20240626	BEW-HWF					Corrected calc for different pick types and changed row_number order by to goal_rate
+	1.0			20180319	STS						      Created
+	2.0			20201216	BEW-HWF					    Removed group voice for consolidations
+	3.0			20240626	BEW-HWF					    Corrected calc for different pick types and changed row_number order by to goal_rate
 	4.0			20261203	NYK-HWF		HW12.26		Readded pick_type to the filters
 	4.1			20261205	NYK-HWF		HW12.26		Fixed pick_type filter and adjust error message
 

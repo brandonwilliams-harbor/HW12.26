@@ -120,7 +120,7 @@ BEGIN TRY--Put procedure in Try/Catch so deadlocks can be caught
 		AND (@in_metric_area = 'ALL' OR CASE WHEN d.metric_area LIKE '%_CONSOL'  THEN REPLACE(d.metric_area, '_CONSOL', '') ELSE d.metric_area END = @in_metric_area)
 		AND (@in_metric_type = 'ALL' OR d.metric_type = @in_metric_type)
 		AND (@in_work_shift = 'ALL' OR d.work_shift = @in_work_shift)
-		--AND (@in_pick_type = '%' OR d.pick_type IN (@in_pick_type, @pick_type)) --BEW 20201214 --4.0
+		--AND (@in_pick_type = '%' OR d.pick_type = @in_pick_type) --BEW 20201214 --4.0
 		AND d.date = @in_work_date 
 		GROUP BY
 			d.employee_id,
