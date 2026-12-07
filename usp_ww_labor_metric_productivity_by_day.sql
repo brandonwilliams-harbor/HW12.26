@@ -7,6 +7,7 @@ GO
 
 
 
+
 ALTER PROCEDURE [dbo].[usp_ww_labor_metric_productivity_by_day]
 	@in_ww_username		NVARCHAR(MAX),
 	@in_wh_id			NVARCHAR(10),
@@ -28,7 +29,8 @@ AS
  1.0		20180319	STS						Created
  2.0		20201216	BEW-HWF					Removed filter fields. Added new fields to output. Always include consolidations
  3.0		20240620	BEW-HWF					Fixed calculation for GROUP TOTAL row for piece count calculations. 
- 4.0		20121203	NYK-HWF		HW12.26		Readded pick_type to the filters
+ 4.0		20261203	NYK-HWF		HW12.26		Readded pick_type to the filters
+ 4.1		20261205	NYK-HWF		HW12.26		Fixed pick_type filter	
 
 *****************************************************************************Sample Call*************************************************************************************************
 EXECUTE [usp_ww_labor_metric_productivity_by_day]
@@ -118,7 +120,7 @@ BEGIN TRY--Put procedure in Try/Catch so deadlocks can be caught
 		AND (@in_metric_area = 'ALL' OR CASE WHEN d.metric_area LIKE '%_CONSOL'  THEN REPLACE(d.metric_area, '_CONSOL', '') ELSE d.metric_area END = @in_metric_area)
 		AND (@in_metric_type = 'ALL' OR d.metric_type = @in_metric_type)
 		AND (@in_work_shift = 'ALL' OR d.work_shift = @in_work_shift)
-		AND (@in_pick_type = '%' OR d.pick_type = @in_pick_type) --BEW 20201214 --4.0
+		--AND (@in_pick_type = '%' OR d.pick_type = @in_pick_type) --BEW 20201214 --4.0
 		AND d.date = @in_work_date 
 		GROUP BY
 			d.employee_id,
@@ -145,6 +147,7 @@ BEGIN TRY--Put procedure in Try/Catch so deadlocks can be caught
 			AND t.day_of_week = l.day_of_week
 			AND t.work_shift = l.work_shift
 			AND t.pick_type = l.pick_type 
+
 		--create new table with updated pick types
 		CREATE TABLE #temp_prod2
 		(
@@ -198,6 +201,7 @@ BEGIN TRY--Put procedure in Try/Catch so deadlocks can be caught
 			payout,
 			period_id 
 		FROM #temp_prod 
+		WHERE @in_pick_type = '%' OR pick_type = @in_pick_type --4.1
 		GROUP BY  
 				wh_id,
 				employee_id,
@@ -241,6 +245,7 @@ BEGIN TRY--Put procedure in Try/Catch so deadlocks can be caught
 				NULL,
 				period_id 
 		FROM #temp_prod2
+		WHERE @in_pick_type = '%' OR pick_type = @in_pick_type --4.1
 		group by 
 				wh_id,
 				--name,

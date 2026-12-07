@@ -1,8 +1,9 @@
-USE [AAD]
+USE [AAD] 
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
+
 
 
 
@@ -27,10 +28,11 @@ AS
 
 	Version		Date		Initials	Repo		Notes
 	-------		--------	--------	-----		----------------------------------------------------------------------
-	1.0			20180319	STS						Created
-	2.0			20201216	BEW-HWF					Removed group voice for consolidations
-	3.0			20240626	BEW-HWF					Corrected calc for different pick types and changed row_number order by to goal_rate
+	1.0			20180319	STS						      Created
+	2.0			20201216	BEW-HWF					    Removed group voice for consolidations
+	3.0			20240626	BEW-HWF					    Corrected calc for different pick types and changed row_number order by to goal_rate
 	4.0			20261203	NYK-HWF		HW12.26		Readded pick_type to the filters
+	4.1			20261205	NYK-HWF		HW12.26		Fixed pick_type filter and adjust error message
 
 **********************************************************************************Sample Call*************************************************************************
 
@@ -75,7 +77,7 @@ SELECT
 			AND (@in_metric_area = 'ALL' OR CASE WHEN d.metric_area LIKE '%_CONSOL'  THEN REPLACE(d.metric_area, '_CONSOL', '') ELSE d.metric_area END = @in_metric_area)
 			AND (@in_metric_type = 'ALL' OR d.metric_type = @in_metric_type)
 			AND (@in_work_shift = 'ALL' OR d.work_shift = @in_work_shift)
-			AND (@in_pick_type = '%' OR d.pick_type = @in_pick_type) --BEW 20201214 --4.0
+			--AND (@in_pick_type = '%' OR d.pick_type = @in_pick_type) --BEW 20201214 --4.0
 			AND d.[date] = @in_work_date 
 		GROUP BY
 			d.wh_id,
@@ -125,6 +127,7 @@ SELECT
 		INNER JOIN  t_labor_metric_type lmt WITH (NOLOCK)
 			ON h.metric_type = lmt.metric_type
 			AND h.wh_id = lmt.wh_id
+		WHERE @in_pick_type = '%' OR pick_type = @in_pick_type --4.1
 		GROUP BY 
 				 h.wh_id
 				,h.[name]
@@ -281,6 +284,14 @@ BEGIN CATCH
 	END
 
 	SELECT @error_msg = LEFT('SQL Error ' + CONVERT(VARCHAR(12), @error_num) , 20)
+
+	--4.1
+	IF @error_num = 245
+	BEGIN
+		SET @error_msg = 'NO HEADER FOR FILTER SELECTION'
+	END
+	--4.1
+
 	RAISERROR(@error_msg, 0, 1)
 
 
